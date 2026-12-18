@@ -1,0 +1,94 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 24px 22px calc(24px + var(--safe-bottom));
+  overflow: hidden;
+  text-align: center;
+}
+
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, transparent 30%, rgba(10, 5, 22, 0.65) 100%);
+  pointer-events: none;
+}
+
+.intro-moon {
+  position: absolute;
+  top: clamp(40px, 11vh, 120px);
+  left: 50%;
+  margin-left: calc(var(--intro-moon) / -2);
+  --intro-moon: clamp(130px, 30vw, 230px);
+  pointer-events: none;
+}
+
+.intro-content {
+  position: relative;
+  max-width: 760px;
+  margin-top: clamp(120px, 26vh, 230px);
+}
+
+.intro-eyebrow {
+  margin: 0 0 22px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.38em;
+  color: var(--lavender);
+}
+
+.intro-phrase {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.85rem, 4.4vw + 0.9rem, 3.5rem);
+  line-height: 1.18;
+  color: var(--moon);
+  text-shadow: 0 0 30px rgba(185, 160, 232, 0.45);
+  text-wrap: balance;
+}
+.intro-word {
+  display: inline-block;
+  white-space: pre;
+}
+
+.intro-actions {
+  margin-top: clamp(34px, 6vh, 54px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.intro-btn {
+  font-size: 0.78rem;
+  padding-inline: clamp(22px, 6vw, 36px);
+}
+.intro-dedication {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-mute);
+}
+
+.intro-flash {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120vmax;
+  height: 120vmax;
+  margin: -60vmax 0 0 -60vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 240, 255, 0.95) 0%, rgba(241, 184, 212, 0.55) 22%, rgba(112, 70, 184, 0.25) 45%, transparent 68%);
+  pointer-events: none;
+}
+
+@media (max-height: 640px) {
+  .intro-moon { --intro-moon: 110px; top: 24px; }
+  .intro-content { margin-top: 110px; }
+}

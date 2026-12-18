@@ -1,0 +1,105 @@
+.surprise {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.gift-stage {
+  padding-top: 70px;
+}
+.gift {
+  position: relative;
+  width: 150px;
+  height: 130px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.gift > span {
+  position: absolute;
+  display: block;
+}
+.gift-glow {
+  inset: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(241, 184, 212, 0.35), transparent 65%);
+  animation: gift-pulse 3.5s ease-in-out infinite;
+}
+@keyframes gift-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+.gift-body {
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 92px;
+  border-radius: 6px 6px 14px 14px;
+  background:
+    linear-gradient(90deg, transparent 43%, #f1b8d4 43%, #f8d3e5 50%, #f1b8d4 57%, transparent 57%),
+    linear-gradient(160deg, #8a5cc9, #5a3699 70%, #45277d);
+  box-shadow: 0 24px 40px -14px rgba(5, 2, 14, 0.9), inset 0 -10px 20px rgba(22, 13, 43, 0.35);
+}
+.gift-lid {
+  left: 0;
+  right: 0;
+  top: 14px;
+  height: 30px;
+  z-index: 2;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, transparent 43%, #f1b8d4 43%, #f8d3e5 50%, #f1b8d4 57%, transparent 57%),
+    linear-gradient(170deg, #a07ad8, #6f46b5);
+  box-shadow: 0 8px 14px -6px rgba(5, 2, 14, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+}
+.gift-bow {
+  position: absolute;
+  top: -22px;
+  width: 34px;
+  height: 26px;
+  border: 6px solid #f1b8d4;
+  border-radius: 50% 50% 10% 50%;
+  box-shadow: 0 0 12px rgba(241, 184, 212, 0.6);
+}
+.gift-bow.l { left: calc(50% - 34px); transform: rotate(-18deg); }
+.gift-bow.r { left: 50%; transform: scaleX(-1) rotate(-18deg); }
+.gift-burst {
+  left: 50%;
+  top: 40%;
+  z-index: 3;
+}
+.gift-spark {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  color: var(--rose);
+  font-size: 1rem;
+  text-shadow: 0 0 10px rgba(241, 184, 212, 0.9);
+}
+
+.surprise-message {
+  min-height: 150px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+.surprise-card {
+  margin: 0;
+  width: min(560px, 100%);
+  padding: 28px 26px 24px;
+  text-align: center;
+}
+.surprise-card p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.4rem, 2vw + 0.9rem, 1.85rem);
+  line-height: 1.32;
+  color: var(--moon);
+  text-wrap: balance;
+}
+.surprise-icon {
+  color: var(--rose);
+  margin-bottom: 8px;
+}

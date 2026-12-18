@@ -1,0 +1,43 @@
+.moon {
+  position: relative;
+  width: var(--moon-size);
+  height: var(--moon-size);
+  flex-shrink: 0;
+}
+.moon-halo {
+  position: absolute;
+  inset: -55%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(247, 240, 255, 0.32) 0%, rgba(185, 160, 232, 0.18) 28%, rgba(112, 70, 184, 0.08) 48%, transparent 68%);
+  animation: moon-breathe 7s ease-in-out infinite;
+}
+.moon-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 34% 30%, #ffffff 0%, #f7f0ff 22%, #e6dcf7 48%, #c9b7ea 75%, #a891d6 100%);
+  box-shadow:
+    0 0 40px rgba(247, 240, 255, 0.55),
+    0 0 110px rgba(185, 160, 232, 0.45),
+    inset -18px -22px 50px rgba(112, 70, 184, 0.45),
+    inset 10px 10px 30px rgba(255, 255, 255, 0.6);
+}
+.crater {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, rgba(150, 124, 200, 0.35), rgba(185, 160, 232, 0.12) 70%);
+  box-shadow: inset 2px 3px 6px rgba(112, 70, 184, 0.25);
+}
+.c1 { width: 22%; height: 22%; top: 22%; left: 52%; }
+.c2 { width: 13%; height: 13%; top: 58%; left: 26%; }
+.c3 { width: 9%; height: 9%; top: 40%; left: 20%; }
+.c4 { width: 16%; height: 16%; top: 64%; left: 58%; }
+.c5 { width: 7%; height: 7%; top: 18%; left: 30%; }
+
+@keyframes moon-breathe {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}

@@ -1,0 +1,139 @@
+.polaroid-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  --cols: 4;
+  --gap: clamp(18px, 2.5vw, 32px);
+  --col: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) - 0.1px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(22px, 3vw, 40px) var(--gap);
+}
+.polaroid-item { flex: 0 0 var(--col); min-width: 0; }
+/* foto deitada: ocupa duas colunas */
+.polaroid-item.wide { flex-basis: calc(var(--col) * 2 + var(--gap)); }
+.polaroid-item.wide .polaroid-photo { aspect-ratio: 16 / 9; }
+@media (max-width: 1023px) and (min-width: 640px) {
+  .polaroid-track { --cols: 3; }
+}
+
+/* celular: carrossel horizontal com encaixe */
+@media (max-width: 639px) {
+  .polaroid-track {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 18px;
+    margin: 0 calc(clamp(18px, 5vw, 48px) * -1);
+    padding: 20px clamp(18px, 5vw, 48px) 30px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .polaroid-track::-webkit-scrollbar { display: none; }
+  .polaroid-item {
+    flex: 0 0 72vw;
+    max-width: 300px;
+    scroll-snap-align: center;
+  }
+  .polaroid-item.wide {
+    flex-basis: 84vw;
+    max-width: 380px;
+  }
+  .polaroid-item.wide .polaroid-photo { aspect-ratio: 4 / 3; }
+}
+
+.polaroid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 12px 12px 0;
+  border: none;
+  border-radius: 16px;
+  background:
+    linear-gradient(170deg, #fbf7ff 0%, #f1e8fd 60%, #eadcf9 100%);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.6) inset,
+    0 18px 40px -14px rgba(5, 2, 14, 0.9),
+    0 0 0 1px rgba(185, 160, 232, 0.25);
+  cursor: zoom-in;
+  text-align: center;
+  transform: rotate(var(--tilt));
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+.polaroid:hover,
+.polaroid:focus-visible {
+  transform: rotate(0deg) translateY(-8px) scale(1.03);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.6) inset,
+    0 30px 60px -18px rgba(5, 2, 14, 0.95),
+    0 0 40px rgba(241, 184, 212, 0.35),
+    0 0 0 1px rgba(241, 184, 212, 0.5);
+}
+
+.polaroid-star {
+  position: absolute;
+  z-index: 2;
+  color: var(--violet);
+  line-height: 1;
+  pointer-events: none;
+}
+.polaroid-star.s1 { top: 3px; right: 6px; font-size: 0.85rem; }
+.polaroid-star.s2 { bottom: 8px; left: 9px; font-size: 0.75rem; color: #d98bb4; }
+
+.polaroid-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--night);
+}
+.polaroid-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease), filter 1s;
+}
+.polaroid:hover .polaroid-photo img {
+  transform: scale(1.06);
+}
+.polaroid-badge {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(22, 13, 43, 0.75);
+  color: var(--rose);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.polaroid-caption {
+  display: block;
+  padding: 12px 6px 16px;
+  min-height: 64px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: #3a2461;
+}
+
+.gallery-tip {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+.tip-desktop { display: none; }
+@media (min-width: 640px) {
+  .tip-mobile { display: none; }
+  .tip-desktop { display: inline; }
+  .gallery-tip { margin-top: 36px; }
+}

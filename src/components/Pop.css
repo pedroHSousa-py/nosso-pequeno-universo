@@ -1,0 +1,170 @@
+.pop-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.pop-slot {
+  flex: 0 1 calc(50% - 14px);
+  min-width: 0;
+}
+@media (max-width: 639px) {
+  .pop-slot { flex-basis: 100%; max-width: 380px; }
+}
+.pop-card {
+  position: relative;
+  height: 600px;
+  perspective: 1200px;
+}
+.pop-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-deep);
+  outline: none;
+}
+
+/* verso: a pergunta */
+.pop-back {
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 28px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 32%, rgba(241, 184, 212, 0.2), transparent 45%),
+    repeating-conic-gradient(from 0deg at 50% 32%, rgba(185, 160, 232, 0.07) 0deg 5deg, transparent 5deg 12deg),
+    linear-gradient(170deg, #35195c, var(--deep));
+}
+.pop-mark {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  line-height: 1;
+  color: var(--rose);
+  text-shadow: 0 0 34px rgba(241, 184, 212, 0.65);
+}
+.pop-question {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--moon);
+  text-wrap: balance;
+}
+.pop-action {
+  min-height: 60px;
+  display: grid;
+  place-items: center;
+}
+.pop-suspense {
+  margin: 0;
+  color: var(--rose);
+  letter-spacing: 0.04em;
+}
+
+/* frente: o resultado */
+.pop-front { background: linear-gradient(170deg, #fbf7ff, #eadcf9); }
+.pop-picture {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 12px 12px 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--night);
+}
+.pop-picture img,
+.pop-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pop-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  pointer-events: none;
+}
+/* painel estilo mangá, usado enquanto não há foto */
+.pop-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 16px;
+  background:
+    radial-gradient(circle at 50% 45%, var(--night) 0 24%, transparent 52%),
+    repeating-conic-gradient(from 0deg at 50% 45%, rgba(241, 184, 212, 0.42) 0deg 2deg, transparent 2deg 7deg),
+    linear-gradient(160deg, #54318f, var(--night));
+}
+.pop-panel-hearts { display: flex; align-items: flex-end; }
+.pop-panel-hearts svg + svg { margin-left: -12px; }
+.pop-panel-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.2rem;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--moon);
+  text-shadow: 0 2px 14px var(--deep), 0 0 4px var(--deep);
+}
+.pop-text {
+  padding: 14px 20px 12px;
+  text-align: center;
+  color: #3a2461;
+}
+.pop-work {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #7046b8;
+}
+.pop-answer {
+  margin: 2px 0 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+.pop-caption {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.42;
+}
+.pop-again {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  color: #6338a8;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+.pop-burst {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  z-index: 3;
+  pointer-events: none;
+}
+.pop-burst > span {
+  position: absolute;
+  margin: -10px;
+}

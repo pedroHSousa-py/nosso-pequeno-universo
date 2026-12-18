@@ -1,0 +1,126 @@
+.timeline {
+  position: relative;
+  margin: 0 auto;
+  max-width: 980px;
+}
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 19px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgba(185, 160, 232, 0.16);
+  overflow: hidden;
+}
+.timeline-line-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  background: linear-gradient(180deg, var(--lavender), var(--rose));
+  box-shadow: 0 0 12px rgba(241, 184, 212, 0.8);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 56px;
+  margin-bottom: clamp(28px, 5vh, 48px);
+}
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-node {
+  position: absolute;
+  left: 4px;
+  top: 18px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(36, 17, 63, 1) 55%, rgba(36, 17, 63, 0.4));
+  border: 1px solid var(--line-strong);
+  color: var(--rose);
+  font-size: 0.9rem;
+  text-shadow: 0 0 10px rgba(241, 184, 212, 0.9);
+  box-shadow: 0 0 20px rgba(185, 160, 232, 0.35);
+}
+
+.timeline-card {
+  padding: 22px 22px 24px;
+}
+.timeline-date {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+.timeline-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2vw + 0.8rem, 1.95rem);
+  line-height: 1.15;
+  color: var(--moon);
+}
+.timeline-photo {
+  margin: 16px 0 4px;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-width: 320px;
+  border: 1px solid var(--line);
+}
+.timeline-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.timeline-desc {
+  margin: 12px 0 0;
+  color: var(--text-soft);
+}
+
+/* desktop: alternado dos dois lados */
+@media (min-width: 860px) {
+  .timeline-line {
+    left: 50%;
+    margin-left: -1px;
+  }
+  .timeline-item {
+    width: 50%;
+    padding-left: 0;
+  }
+  .timeline-item.left {
+    padding-right: 56px;
+  }
+  .timeline-item.right {
+    margin-left: 50%;
+    padding-left: 56px;
+  }
+  .timeline-item.left .timeline-node {
+    left: auto;
+    right: -16px;
+  }
+  .timeline-item.right .timeline-node {
+    left: -16px;
+  }
+  .timeline-item.left .timeline-card {
+    text-align: right;
+  }
+  .timeline-item.left .timeline-photo {
+    margin-left: auto;
+  }
+  .timeline-item + .timeline-item {
+    margin-top: -60px;
+  }
+}

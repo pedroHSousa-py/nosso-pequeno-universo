@@ -1,0 +1,11 @@
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fh {
+  position: absolute;
+  display: block;
+  filter: drop-shadow(0 0 6px rgba(241, 184, 212, 0.6));
+}
